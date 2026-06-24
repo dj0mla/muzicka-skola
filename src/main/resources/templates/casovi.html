@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Časovi</title>
+</head>
+<body>
+
+<h1>Časovi</h1>
+
+<nav>
+    <a th:href="@{/}">Početna</a> |
+    <a th:href="@{/ucenici}">Učenici</a> |
+    <a th:href="@{/profesori}">Profesori</a> |
+    <a th:href="@{/instrumenti}">Instrumenti</a> |
+    <a th:href="@{/casovi}">Časovi</a>
+</nav>
+
+<hr>
+
+<p style="color:red; font-weight:bold;" th:if="${greska}" th:text="${greska}"></p>
+
+<h2 th:text="${cas.id == null ? 'Zakaži čas' : 'Izmeni čas'}"></h2>
+
+<form th:action="${cas.id == null ? '/casovi/sacuvaj' : '/casovi/izmeni/' + cas.id}"
+      th:object="${cas}"
+      method="post">
+
+    <label>Učenik:</label><br>
+    <select th:field="*{ucenik.id}" required>
+        <option value="">-- Izaberi učenika --</option>
+        <option th:each="u : ${ucenici}"
+                th:value="${u.id}"
+                th:text="${u.ime + ' ' + u.prezime + (u.aktivan ? '' : ' - neaktivan')}">
+        </option>
+    </select><br><br>
+
+    <label>Profesor:</label><br>
+    <select th:field="*{profesor.id}" required>
+        <option value="">-- Izaberi profesora --</option>
+        <option th:each="p : ${profesori}"
+                th:value="${p.id}"
+                th:text="${p.ime + ' ' + p.prezime}">
+        </option>
+    </select><br><br>
+
+    <label>Instrument:</label><br>
+    <select th:field="*{instrument.id}" required>
+        <option value="">-- Izaberi instrument --</option>
+        <option th:each="i : ${instrumenti}"
+                th:value="${i.id}"
+                th:text="${i.naziv}">
+        </option>
+    </select><br><br>
+
+    <label>Datum:</label><br>
+    <input type="date" th:field="*{datum}" required><br><br>
+
+    <label>Vreme:</label><br>
+    <input type="time" th:field="*{vreme}" required><br><br>
+
+    <label>Trajanje u minutima:</label><br>
+    <input type="number" th:field="*{trajanjeMinuta}" min="1" required><br><br>
+
+    <label>Cena:</label><br>
+    <input type="number" th:field="*{cena}" min="0" step="0.01" required><br><br>
+
+    <label>Status:</label><br>
+    <select th:field="*{status}">
+        <option th:each="s : ${statusi}"
+                th:value="${s}"
+                th:text="${s}">
+        </option>
+    </select><br><br>
+
+    <button type="submit">Sačuvaj</button>
+    <a th:href="@{/casovi}">Poništi</a>
+</form>
+
+<hr>
+
+<h2>Filteri i poslovna logika</h2>
+
+<form th:action="@{/casovi/filter/status}" method="get">
+    <label>Prikaži časove po statusu:</label><br>
+    <select name="status">
+        <option th:each="s : ${statusi}" th:value="${s}" th:text="${s}"></option>
+    </select>
+    <button type="submit">Filtriraj</button>
+</form>
+
+<form th:action="@{/casovi/filter/datum}" method="get">
+    <label>Prikaži časove po datumu:</label><br>
+    <input type="date" name="datum" required>
+    <button type="submit">Filtriraj</button>
+</form>
+
+<form th:action="@{/casovi/filter/ucenik}" method="get">
+    <label>Prikaži časove po učeniku i izračunaj ukupnu cenu:</label><br>
+    <select name="ucenikId" required>
+        <option value="">-- Izaberi učenika --</option>
+        <option th:each="u : ${ucenici}"
+                th:value="${u.id}"
+                th:text="${u.ime + ' ' + u.prezime}">
+        </option>
+    </select>
+    <button type="submit">Prikaži</button>
+</form>
+
+<p th:if="${ukupnaCena != null}">
+    Ukupna cena časova za izabranog učenika:
+    <strong th:text="${ukupnaCena}"></strong> RSD
+</p>
+
+<form th:action="@{/casovi/filter/profesor}" method="get">
+    <label>Prikaži časove po profesoru:</label><br>
+    <select name="profesorId" required>
+        <option value="">-- Izaberi profesora --</option>
+        <option th:each="p : ${profesori}"
+                th:value="${p.id}"
+                th:text="${p.ime + ' ' + p.prezime}">
+        </option>
+    </select>
+    <button type="submit">Prikaži</button>
+</form>
+
+<a th:href="@{/casovi}">Prikaži sve časove</a>
+
+<hr>
+
+<h2>Lista časova</h2>
+
+<table border="1" cellpadding="8">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Datum</th>
+            <th>Vreme</th>
+            <th>Trajanje</th>
+            <th>Cena</th>
+            <th>Status</th>
+            <th>Učenik</th>
+            <th>Profesor</th>
+            <th>Instrument</th>
+            <th>Akcije</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="c : ${casovi}">
+            <td th:text="${c.id}"></td>
+            <td th:text="${c.datum}"></td>
+            <td th:text="${c.vreme}"></td>
+            <td th:text="${c.trajanjeMinuta}"></td>
+            <td th:text="${c.cena}"></td>
+            <td th:text="${c.status}"></td>
+            <td th:text="${c.ucenik.ime + ' ' + c.ucenik.prezime}"></td>
+            <td th:text="${c.profesor.ime + ' ' + c.profesor.prezime}"></td>
+            <td th:text="${c.instrument.naziv}"></td>
+            <td>
+                <a th:href="@{/casovi/izmeni/{id}(id=${c.id})}">Izmeni</a> |
+                <a th:href="@{/casovi/otkazi/{id}(id=${c.id})}">Otkaži</a> |
+                <a th:href="@{/casovi/odrzi/{id}(id=${c.id})}">Označi održan</a> |
+                <a th:href="@{/casovi/obrisi/{id}(id=${c.id})}"
+                   onclick="return confirm('Da li ste sigurni da želite da obrišete čas?')">Obriši</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

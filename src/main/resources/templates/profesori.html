@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Profesori</title>
+</head>
+<body>
+
+<h1>Profesori</h1>
+
+<nav>
+    <a th:href="@{/}">Početna</a> |
+    <a th:href="@{/ucenici}">Učenici</a> |
+    <a th:href="@{/profesori}">Profesori</a> |
+    <a th:href="@{/instrumenti}">Instrumenti</a> |
+    <a th:href="@{/casovi}">Časovi</a>
+</nav>
+
+<hr>
+
+<h2 th:text="${profesor.id == null ? 'Dodaj profesora' : 'Izmeni profesora'}"></h2>
+
+<form th:action="${profesor.id == null ? '/profesori/sacuvaj' : '/profesori/izmeni/' + profesor.id}"
+      th:object="${profesor}"
+      method="post">
+
+    <label>Ime:</label><br>
+    <input type="text" th:field="*{ime}" required><br><br>
+
+    <label>Prezime:</label><br>
+    <input type="text" th:field="*{prezime}" required><br><br>
+
+    <label>Email:</label><br>
+    <input type="email" th:field="*{email}"><br><br>
+
+    <label>Telefon:</label><br>
+    <input type="text" th:field="*{telefon}"><br><br>
+
+    <button type="submit">Sačuvaj</button>
+    <a th:href="@{/profesori}">Poništi</a>
+</form>
+
+<hr>
+
+<h2>Lista profesora</h2>
+
+<table border="1" cellpadding="8">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Ime</th>
+            <th>Prezime</th>
+            <th>Email</th>
+            <th>Telefon</th>
+            <th>Akcije</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="p : ${profesori}">
+            <td th:text="${p.id}"></td>
+            <td th:text="${p.ime}"></td>
+            <td th:text="${p.prezime}"></td>
+            <td th:text="${p.email}"></td>
+            <td th:text="${p.telefon}"></td>
+            <td>
+                <a th:href="@{/profesori/izmeni/{id}(id=${p.id})}">Izmeni</a> |
+                <a th:href="@{/profesori/obrisi/{id}(id=${p.id})}"
+                   onclick="return confirm('Da li ste sigurni da želite da obrišete profesora?')">Obriši</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

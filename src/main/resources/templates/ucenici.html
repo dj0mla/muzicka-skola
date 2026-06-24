@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Učenici</title>
+</head>
+<body>
+
+<h1>Učenici</h1>
+
+<nav>
+    <a th:href="@{/}">Početna</a> |
+    <a th:href="@{/ucenici}">Učenici</a> |
+    <a th:href="@{/profesori}">Profesori</a> |
+    <a th:href="@{/instrumenti}">Instrumenti</a> |
+    <a th:href="@{/casovi}">Časovi</a>
+</nav>
+
+<hr>
+
+<h2 th:text="${ucenik.id == null ? 'Dodaj učenika' : 'Izmeni učenika'}"></h2>
+
+<form th:action="${ucenik.id == null ? '/ucenici/sacuvaj' : '/ucenici/izmeni/' + ucenik.id}" 
+      th:object="${ucenik}" 
+      method="post">
+
+    <label>Ime:</label><br>
+    <input type="text" th:field="*{ime}" required><br><br>
+
+    <label>Prezime:</label><br>
+    <input type="text" th:field="*{prezime}" required><br><br>
+
+    <label>Email:</label><br>
+    <input type="email" th:field="*{email}"><br><br>
+
+    <label>Telefon:</label><br>
+    <input type="text" th:field="*{telefon}"><br><br>
+
+    <label>Aktivan:</label>
+    <input type="checkbox" th:field="*{aktivan}"><br><br>
+
+    <button type="submit">Sačuvaj</button>
+
+    <a th:href="@{/ucenici}">Poništi</a>
+</form>
+
+<hr>
+
+<h2>Lista učenika</h2>
+
+<table border="1" cellpadding="8">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Ime</th>
+            <th>Prezime</th>
+            <th>Email</th>
+            <th>Telefon</th>
+            <th>Aktivan</th>
+            <th>Akcije</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="u : ${ucenici}">
+            <td th:text="${u.id}"></td>
+            <td th:text="${u.ime}"></td>
+            <td th:text="${u.prezime}"></td>
+            <td th:text="${u.email}"></td>
+            <td th:text="${u.telefon}"></td>
+            <td th:text="${u.aktivan ? 'Da' : 'Ne'}"></td>
+            <td>
+                <a th:href="@{/ucenici/izmeni/{id}(id=${u.id})}">Izmeni</a> |
+                <a th:href="@{/ucenici/deaktiviraj/{id}(id=${u.id})}">Deaktiviraj</a> |
+                <a th:href="@{/ucenici/obrisi/{id}(id=${u.id})}"
+                   onclick="return confirm('Da li ste sigurni da želite da obrišete učenika?')">Obriši</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
