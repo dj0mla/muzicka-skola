@@ -100,4 +100,4 @@ http://localhost:8080/
 
 ## Test podaci
 
-U projektu se može dodati fajl `dummy-podaci.sql` sa primerima podataka za testiranje aplikacije.
+U projektu se nalazi fajl `baza.sql` sa primerima podataka za testiranje aplikacije.
