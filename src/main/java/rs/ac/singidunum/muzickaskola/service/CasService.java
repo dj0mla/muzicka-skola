@@ -1,10 +1,7 @@
 package rs.ac.singidunum.muzickaskola.service;
-
 import java.time.LocalDate;
 import java.util.List;
-
 import org.springframework.stereotype.Service;
-
 import rs.ac.singidunum.muzickaskola.exception.ResourceNotFoundException;
 import rs.ac.singidunum.muzickaskola.model.Cas;
 import rs.ac.singidunum.muzickaskola.model.Instrument;

@@ -1,8 +1,6 @@
 package rs.ac.singidunum.muzickaskola.controller.web;
-
 import java.time.LocalDate;
 import java.util.List;
-
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -12,7 +10,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-
 import rs.ac.singidunum.muzickaskola.model.Cas;
 import rs.ac.singidunum.muzickaskola.model.Instrument;
 import rs.ac.singidunum.muzickaskola.model.Profesor;
